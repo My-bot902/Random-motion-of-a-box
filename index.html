@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Motion Cube</title>
+    <style>
+        /* Basic Page Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #121214;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* Box screen se bahar na nikal jaye */
+            font-family: sans-serif;
+        }
+
+        /* 3D Space Wrapper */
+        .scene {
+            perspective: 800px;
+            /* 3D rotations (rotateX/Y) ko depth dene ke liye */
+        }
+
+        /* Aapka Main Div jis par styling aur motion apply hoga */
+        .magic-box {
+            width: 250px;
+            height: 250px;
+            background-color: #1f1f2e;
+            border: 4px solid #00f2fe;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+
+            /* Content centering */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Smooth Transition taake random values lagte hi jhatka na lage, balki smooth movement ho */
+            transition: transform 1.2s ease-in-out, background-color 1.2s ease, border-color 1.2s ease;
+        }
+
+        /* Div ke andar ka Paragraph */
+        .magic-box p {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main 3D Scene Wrapper (Motion ko smooth dikhane ke liye) -->
+    <div class="scene">
+        <!-- Sirf aik single Div aur uske andar aik Paragraph -->
+        <div id="motionBox" class="magic-box">
+            <p>Random JS Motion</p>
+        </div>
+    </div>
+
+    <!-- JavaScript File Link -->
+    <script src="script.js"></script>
+</body>
+
+</html>
